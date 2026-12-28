@@ -4,8 +4,8 @@
 // 2. generateQuiz   - sends notes to the AI model and returns structured MCQs
 
 const fs = require("fs");
-const { extractTextFromFile } = require("../utils/fileParser");
-const { buildPrompt, callAIModel, parseAIResponse } = require("../utils/aiPrompt");
+const { extractTextFromFile } = require("../../utils/fileParser");
+const { buildPrompt, callAIModel, parseAIResponse } = require("../../utils/aiPrompt");
 
 /**
  * POST /api/upload
@@ -88,7 +88,7 @@ async function generateQuiz(req, res) {
     }
 
     // Validate the structure of the parsed data
-    const validationError = validateQuizStructure(parsed, numQuestions);
+    const validationError = validateQuizStructure(parsed);
     if (validationError) {
       console.error("AI structure validation error:", validationError);
       return res.status(502).json({
@@ -131,6 +131,7 @@ function validateQuizStructure(parsed) {
     }
     if (
       typeof q.correctAnswerIndex !== "number" ||
+      !Number.isInteger(q.correctAnswerIndex) ||
       q.correctAnswerIndex < 0 ||
       q.correctAnswerIndex > 3
     ) {
