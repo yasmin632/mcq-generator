@@ -12,12 +12,11 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // --- Middleware ---
-app.use(cors()); // Allow the frontend (served separately) to call this API
-app.use(express.json({ limit: "2mb" })); // Parse JSON request bodies (notes can be long)
+app.use(cors());
+app.use(express.json({ limit: "2mb" }));
 
-// --- Serve the frontend static files ---
-// This lets the whole app run from ONE server (simpler for a student project).
-app.use(express.static(path.join(__dirname, "..", "frontend")));
+// --- Serve the frontend files stored in this repository's root directory ---
+app.use(express.static(__dirname));
 
 // --- API routes ---
 app.use("/api", mcqRoutes);
@@ -34,5 +33,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`✅ MCQ Generator server running at http://localhost:${PORT}`);
+  console.log(`MCQ Generator server running at http://localhost:${PORT}`);
 });
