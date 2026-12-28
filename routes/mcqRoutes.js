@@ -5,7 +5,7 @@
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
-const { uploadNotes, generateQuiz } = require("../controllers/mcqController");
+const { uploadNotes, generateQuiz } = require("../middleware/controllers/mcqController");
 const { validateGenerateRequest } = require("../middleware/validateRequest");
 
 const router = express.Router();
@@ -48,7 +48,7 @@ function handleUpload(req, res, next) {
       if (err.code === "LIMIT_FILE_SIZE") {
         return res.status(400).json({
           success: false,
-          error: "File is too large. Maximum allowed size is 5MB.",
+          error: `File is too large. Maximum allowed size is ${Math.round(MAX_FILE_SIZE_BYTES / (1024 * 1024))}MB.`,
         });
       }
       return res.status(400).json({ success: false, error: err.message });
